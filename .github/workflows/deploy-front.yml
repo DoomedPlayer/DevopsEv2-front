@@ -42,10 +42,10 @@ jobs:
             --comment "Actualizar tienda-frontend desde ECR" \
             --parameters '{"commands":[
               "set -e",
-              "aws ecr get-login-password --region '${{ secrets.AWS_REGION }}' | docker login --username AWS --password-stdin ${{ secrets.ECR_REGISTRY }}",
-              "docker pull ${{ secrets.ECR_REPO_URL_FRONTEND }}:latest",
+              "aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${{ steps.login-ecr.outputs.registry }}",
+              "docker pull ${{ steps.login-ecr.outputs.registry }}/ev2/front:latest",
               "docker stop tienda-frontend || true",
               "docker rm tienda-frontend || true",
-              "docker run -d --name tienda-frontend -p 80:80 ${{ secrets.ECR_REPO_URL_FRONTEND }}:latest"
+              "docker run -d --name tienda-frontend -p 80:80 ${{ steps.login-ecr.outputs.registry }}/ev2/front:latest"
             ]}' \
             --output text
