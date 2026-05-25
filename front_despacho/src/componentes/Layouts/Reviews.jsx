@@ -1,6 +1,6 @@
-import applelogo from '.../assets/images/apple-logo.png'
-import hyperxlogo from '.../assets/images/hyper-x-logo.png'
-import logitechlogo from '.../assets/images/logitech-logo.png'
+import applelogo from '../../assets/images/apple-logo.png'
+import hyperxlogo from '../../assets/images/hyper-x-logo.png'
+import logitechlogo from '../../assets/images/logitech-logo.png'
 function Reviews() {
   return (
     <div className="bg-white  sm:py-10">
