@@ -25,6 +25,12 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
+      - name: Inyectar IPs desde Secrets en nginx.conf
+        working-directory: ./front_despacho
+        run: |
+          sed -i "s/__IP_VENTAS__/${{ secrets.IP_VENTAS }}/g" nginx.conf
+          sed -i "s/__IP_DESPACHOS__/${{ secrets.IP_DESPACHOS }}/g" nginx.conf
+
       - name: Construir, etiquetar y publicar imagen en ECR
         working-directory: ./front_despacho
         env:
